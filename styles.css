@@ -1,2 +1,899 @@
+
+/* =========================================
+   МОЙ САДИК — ОСНОВНЫЕ СТИЛИ
+   ========================================= */
+
+/* Подключение шрифта */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
-:root{--ink:#463c43;--muted:#91858c;--peach:#ffb995;--peach2:#fff0e7;--pink:#f5cbd8;--pink2:#fff0f4;--mint:#cce9dc;--mint2:#eff9f3;--lav:#ddd5f4;--lav2:#f5f1ff;--paper:#fffdfa;--line:#f0e8e4;--shadow:0 8px 26px rgba(107,77,80,.08)}*{box-sizing:border-box}body{margin:0;background:#fff8f2;color:var(--ink);font-family:Nunito,system-ui,-apple-system,sans-serif}.app-shell{max-width:560px;min-height:100dvh;margin:auto;background:var(--paper);position:relative;padding-bottom:94px;box-shadow:0 0 60px #6b4d5010}.topbar{height:82px;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;background:#fffaf6;position:sticky;top:0;z-index:5;border-bottom:1px solid #f7efea}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:45px;height:45px;border-radius:16px;background:var(--peach2);display:grid;place-items:center;font-size:25px}.brand-name{font-size:21px;font-weight:900;letter-spacing:-.5px}.brand-sub{font-size:11px;color:var(--muted);font-weight:700}.icon-btn{border:0;background:white;width:42px;height:42px;border-radius:15px;font-size:19px;box-shadow:var(--shadow);cursor:pointer}.view{padding:20px 19px 25px;animation:appear .22s ease}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}.greeting{font-size:13px;color:var(--muted);font-weight:800}.hero-title{font-size:27px;font-weight:900;line-height:1.15;margin:3px 0 17px}.month-switch{display:flex;align-items:center;justify-content:space-between;margin:13px 0 15px}.month-label{font-size:18px;font-weight:900;text-transform:capitalize}.round-btn{border:0;background:#fff;border-radius:13px;width:36px;height:36px;font-size:20px;color:var(--ink);box-shadow:var(--shadow);cursor:pointer}.month-center{display:flex;align-items:center;gap:12px}.month-input{position:absolute;opacity:0;width:1px;height:1px}.card{border-radius:24px;padding:18px;background:white;box-shadow:var(--shadow);margin-bottom:13px}.total-card{background:linear-gradient(135deg,#ffe6d8,#fff0e8 65%,#fce9ef);padding:21px;position:relative;overflow:hidden}.total-card:after{content:'🌼';position:absolute;right:13px;top:12px;font-size:48px;opacity:.5}.eyebrow{font-size:12px;color:#987b78;font-weight:800}.total-amount{font-size:34px;font-weight:900;letter-spacing:-1px;margin:4px 0}.total-foot{font-size:12px;color:#8f7774;font-weight:700}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat-card{border-radius:21px;padding:15px;background:var(--mint2);min-height:110px}.stat-card.pink{background:var(--pink2)}.stat-card.lav{background:var(--lav2)}.stat-card.peach{background:var(--peach2)}.stat-icon{font-size:22px}.stat-value{font-size:21px;font-weight:900;margin-top:5px}.stat-label{font-size:11px;color:var(--muted);font-weight:800}.section-head{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 11px}.section-head h2{font-size:17px;margin:0;font-weight:900}.text-btn{border:0;background:none;color:#b87972;font:800 12px Nunito;cursor:pointer}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{border:0;border-radius:19px;padding:15px 7px;background:#fff;box-shadow:var(--shadow);font:800 11px Nunito;color:var(--ink);cursor:pointer}.quick span{display:block;font-size:23px;margin-bottom:6px}.hint{background:#f5f1ff;border-radius:18px;padding:13px 15px;font-size:12px;color:#776b91;font-weight:700;line-height:1.5}.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);height:78px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);z-index:10}.tab{border:0;background:none;color:#a89ca2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 10px Nunito;cursor:pointer}.tab span{font-size:21px;filter:grayscale(.4)}.tab.active{color:#c27d73}.tab.active span{filter:none;transform:translateY(-1px)}.calendar-card{padding:14px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.weekdays div{font-size:10px;color:#a99da2;font-weight:900;padding:7px 0}.day{border:0;background:#fff8f4;border-radius:13px;min-height:47px;color:var(--ink);font:800 13px Nunito;position:relative;cursor:pointer}.day.muted{opacity:.3}.day.today{outline:2px solid #efb19b}.day.has-data{background:#eaf6ef}.day .dots{display:flex;justify-content:center;gap:2px;position:absolute;bottom:5px;left:0;right:0}.day .dots i{width:4px;height:4px;border-radius:50%;background:#79b99a}.day.selected{background:#f8d8d0}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);font-weight:800;margin:12px 3px}.legend span{display:flex;align-items:center;gap:4px}.service-list{display:grid;gap:9px}.service-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:17px;cursor:pointer}.service-row input{width:20px;height:20px;accent-color:#c78d83}.service-emoji{font-size:23px}.service-name{font-size:13px;font-weight:900;flex:1}.service-price{font-size:11px;color:var(--muted);font-weight:800}.primary{border:0;background:#eaa994;color:#fff;border-radius:16px;padding:14px 18px;font:900 14px Nunito;box-shadow:0 6px 15px #eaa99440;cursor:pointer;width:100%}.secondary{border:0;background:#fff0e9;color:#a66d64;border-radius:14px;padding:11px 14px;font:900 12px Nunito;cursor:pointer}.button-row{display:flex;gap:9px}.button-row>*{flex:1}.field{width:100%;border:1px solid var(--line);background:#fffdfa;border-radius:14px;padding:12px 13px;font:700 14px Nunito;color:var(--ink);outline:none}.field:focus{border-color:#e8b3a5}.field-label{font-size:11px;color:var(--muted);font-weight:900;display:block;margin:11px 0 5px}.report-row{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13px}.report-row:last-child{border:0}.report-left{display:flex;align-items:center;gap:9px;font-weight:800}.report-right{text-align:right;font-weight:900}.muted{color:var(--muted);font-size:11px;font-weight:700}.grand{background:var(--peach2);border-radius:17px;padding:16px;display:flex;justify-content:space-between;font-weight:900;margin-top:13px}.setting-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.setting-title{font-size:13px;font-weight:900}.setting-desc{font-size:10px;color:var(--muted);font-weight:700}.price-input{width:105px;text-align:right}.month-list{display:grid;gap:8px}.month-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:13px 15px;box-shadow:var(--shadow);border:0;text-align:left;font:800 13px Nunito;color:var(--ink);cursor:pointer}.modal-backdrop{position:fixed;inset:0;background:#33262c66;z-index:20;display:flex;align-items:flex-end;justify-content:center}.modal{width:min(560px,100%);background:var(--paper);border-radius:27px 27px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;animation:slide .2s ease}.modal h2{font-size:19px;margin:0 0 4px;font-weight:900}.modal-sub{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:14px}@keyframes slide{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}.modal-close{float:right;border:0;background:#f7efeb;border-radius:12px;width:32px;height:32px;font-size:17px}.toast{position:fixed;bottom:94px;left:50%;transform:translate(-50%,15px);background:#51444b;color:#fff;padding:11px 17px;border-radius:14px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:30;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px;font-weight:700}.empty b{display:block;font-size:35px;margin-bottom:8px}@media(min-width:560px){body{padding:20px 0}.app-shell{min-height:calc(100dvh - 40px);border-radius:28px;overflow:hidden}.tabbar{bottom:20px;border-radius:0 0 28px 28px}.modal-backdrop{align-items:center}.modal{border-radius:27px;max-height:80dvh}}
+
+
+/* =========================================
+   1. ЦВЕТОВАЯ ПАЛИТРА И ПЕРЕМЕННЫЕ
+   ========================================= */
+
+:root {
+    --ink: #463c43;
+    --muted: #91858c;
+
+    --peach: #ffb995;
+    --peach2: #fff0e7;
+
+    --pink: #f5cbd8;
+    --pink2: #fff0f4;
+
+    --mint: #cce9dc;
+    --mint2: #eff9f3;
+
+    --lav: #ddd5f4;
+    --lav2: #f5f1ff;
+
+    --paper: #fffdfa;
+    --line: #f0e8e4;
+
+    --shadow: 0 8px 26px rgba(107, 77, 80, 0.08);
+}
+
+
+/* =========================================
+   2. БАЗОВЫЕ НАСТРОЙКИ
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff8f2;
+    color: var(--ink);
+    font-family: Nunito, system-ui, -apple-system, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   3. ОСНОВНАЯ ОБЛАСТЬ ПРИЛОЖЕНИЯ
+   ========================================= */
+
+.app-shell {
+    max-width: 560px;
+    min-height: 100dvh;
+    margin: auto;
+    background: var(--paper);
+    position: relative;
+    padding-bottom: 94px;
+    box-shadow: 0 0 60px #6b4d5010;
+}
+
+
+/* =========================================
+   4. ВЕРХНЯЯ ПАНЕЛЬ
+   ========================================= */
+
+.topbar {
+    height: 82px;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fffaf6;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid #f7efea;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 45px;
+    height: 45px;
+    border-radius: 16px;
+    background: var(--peach2);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.icon-btn {
+    border: 0;
+    background: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 15px;
+    font-size: 19px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+
+/* =========================================
+   5. АНИМАЦИЯ И СОДЕРЖИМОЕ СТРАНИЦ
+   ========================================= */
+
+.view {
+    padding: 20px 19px 25px;
+    animation: appear 0.22s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0.5;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.greeting {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.hero-title {
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 3px 0 17px;
+}
+
+
+/* =========================================
+   6. ПЕРЕКЛЮЧЕНИЕ МЕСЯЦЕВ
+   ========================================= */
+
+.month-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 13px 0 15px;
+}
+
+.month-label {
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+.round-btn {
+    border: 0;
+    background: #fff;
+    border-radius: 13px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.month-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.month-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+
+/* =========================================
+   7. КАРТОЧКИ
+   ========================================= */
+
+.card {
+    border-radius: 24px;
+    padding: 18px;
+    background: white;
+    box-shadow: var(--shadow);
+    margin-bottom: 13px;
+}
+
+.total-card {
+    background: linear-gradient(
+        135deg,
+        #ffe6d8,
+        #fff0e8 65%,
+        #fce9ef
+    );
+
+    padding: 21px;
+    position: relative;
+    overflow: hidden;
+}
+
+.total-card::after {
+    content: '🌼';
+    position: absolute;
+    right: 13px;
+    top: 12px;
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+.eyebrow {
+    font-size: 12px;
+    color: #987b78;
+    font-weight: 800;
+}
+
+.total-amount {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 4px 0;
+}
+
+.total-foot {
+    font-size: 12px;
+    color: #8f7774;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   8. СТАТИСТИКА
+   ========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-card {
+    border-radius: 21px;
+    padding: 15px;
+    background: var(--mint2);
+    min-height: 110px;
+}
+
+.stat-card.pink {
+    background: var(--pink2);
+}
+
+.stat-card.lav {
+    background: var(--lav2);
+}
+
+.stat-card.peach {
+    background: var(--peach2);
+}
+
+.stat-icon {
+    font-size: 22px;
+}
+
+.stat-value {
+    font-size: 21px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+
+/* =========================================
+   9. ЗАГОЛОВКИ И БЫСТРЫЙ ДОСТУП
+   ========================================= */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 21px 2px 11px;
+}
+
+.section-head h2 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.text-btn {
+    border: 0;
+    background: none;
+    color: #b87972;
+    font: 800 12px Nunito;
+    cursor: pointer;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.quick {
+    border: 0;
+    border-radius: 19px;
+    padding: 15px 7px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    font: 800 11px Nunito;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.quick span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.hint {
+    background: var(--lav2);
+    border-radius: 18px;
+    padding: 13px 15px;
+    font-size: 12px;
+    color: #776b91;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   10. НИЖНЯЯ НАВИГАЦИЯ
+   ========================================= */
+
+.tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 100%);
+    height: 78px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-top: 1px solid var(--line);
+    z-index: 10;
+}
+
+.tab {
+    border: 0;
+    background: none;
+    color: #a89ca2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font: 800 10px Nunito;
+    cursor: pointer;
+}
+
+.tab span {
+    font-size: 21px;
+    filter: grayscale(0.4);
+}
+
+.tab.active {
+    color: #c27d73;
+}
+
+.tab.active span {
+    filter: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   11. КАЛЕНДАРЬ
+   ========================================= */
+
+.calendar-card {
+    padding: 14px;
+}
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.weekdays div {
+    font-size: 10px;
+    color: #a99da2;
+    font-weight: 900;
+    padding: 7px 0;
+}
+
+.day {
+    border: 0;
+    background: #fff8f4;
+    border-radius: 13px;
+    min-height: 47px;
+    color: var(--ink);
+    font: 800 13px Nunito;
+    position: relative;
+    cursor: pointer;
+}
+
+.day.muted {
+    opacity: 0.3;
+}
+
+.day.today {
+    outline: 2px solid #efb19b;
+}
+
+.day.has-data {
+    background: #eaf6ef;
+}
+
+.day .dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+}
+
+.day .dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #79b99a;
+}
+
+.day.selected {
+    background: #f8d8d0;
+}
+
+.legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 800;
+    margin: 12px 3px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+/* =========================================
+   12. УСЛУГИ И ОТМЕТКИ
+   ========================================= */
+
+.service-list {
+    display: grid;
+    gap: 9px;
+}
+
+.service-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    cursor: pointer;
+}
+
+.service-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #c78d83;
+}
+
+.service-emoji {
+    font-size: 23px;
+}
+
+.service-name {
+    font-size: 13px;
+    font-weight: 900;
+    flex: 1;
+}
+
+.service-price {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+
+/* =========================================
+   13. КНОПКИ
+   ========================================= */
+
+.primary {
+    border: 0;
+    background: #eaa994;
+    color: #fff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font: 900 14px Nunito;
+    box-shadow: 0 6px 15px #eaa99440;
+    cursor: pointer;
+    width: 100%;
+}
+
+.secondary {
+    border: 0;
+    background: #fff0e9;
+    color: #a66d64;
+    border-radius: 14px;
+    padding: 11px 14px;
+    font: 900 12px Nunito;
+    cursor: pointer;
+}
+
+.button-row {
+    display: flex;
+    gap: 9px;
+}
+
+.button-row > * {
+    flex: 1;
+}
+
+
+/* =========================================
+   14. ПОЛЯ ВВОДА
+   ========================================= */
+
+.field {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fffdfa;
+    border-radius: 14px;
+    padding: 12px 13px;
+    font: 700 14px Nunito;
+    color: var(--ink);
+    outline: none;
+}
+
+.field:focus {
+    border-color: #e8b3a5;
+}
+
+.field-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 900;
+    display: block;
+    margin: 11px 0 5px;
+}
+
+
+/* =========================================
+   15. ОТЧЁТЫ
+   ========================================= */
+
+.report-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.report-row:last-child {
+    border: 0;
+}
+
+.report-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+}
+
+.report-right {
+    text-align: right;
+    font-weight: 900;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.grand {
+    background: var(--peach2);
+    border-radius: 17px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 900;
+    margin-top: 13px;
+}
+
+
+/* =========================================
+   16. НАСТРОЙКИ
+   ========================================= */
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.setting-title {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.setting-desc {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.price-input {
+    width: 105px;
+    text-align: right;
+}
+
+
+/* =========================================
+   17. ИСТОРИЯ МЕСЯЦЕВ
+   ========================================= */
+
+.month-list {
+    display: grid;
+    gap: 8px;
+}
+
+.month-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+    border: 0;
+    text-align: left;
+    font: 800 13px Nunito;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+
+/* =========================================
+   18. МОДАЛЬНЫЕ ОКНА
+   ========================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #33262c66;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal {
+    width: min(560px, 100%);
+    background: var(--paper);
+    border-radius: 27px 27px 0 0;
+    padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+    max-height: 88dvh;
+    overflow: auto;
+    animation: slide 0.2s ease;
+}
+
+.modal h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+    font-weight: 900;
+}
+
+.modal-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+@keyframes slide {
+    from {
+        transform: translateY(30px);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    float: right;
+    border: 0;
+    background: #f7efeb;
+    border-radius: 12px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   19. УВЕДОМЛЕНИЯ
+   ========================================= */
+
+.toast {
+    position: fixed;
+    bottom: 94px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    background: #51444b;
+    color: #fff;
+    padding: 11px 17px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+    z-index: 30;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty b {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   20. ПРОФИЛИ ДЕТЕЙ
+   ========================================= */
+
+.child-switcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    margin: 0 0 16px;
+    background: #fff0e9;
+    border: 1px solid #f6e2d9;
+    border-radius: 17px;
+    color: #98736e;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.child-select {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #f0d8cf;
+    border-radius: 12px;
+    background: #fffdfa;
+    padding: 9px 11px;
+    color: var(--ink);
+    font: 800 13px Nunito;
+    outline: none;
+}
+
+.child-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.child-actions .secondary {
+    padding: 9px 10px;
+}
+
+.danger-btn {
+    background: #fff0f1;
+    color: #b56e78;
+}
+
+
+/* =========================================
+   21. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+   ========================================= */
+
+@media (max-width: 380px) {
+    .child-actions {
+        gap: 4px;
+    }
+
+    .child-actions .secondary {
+        font-size: 10px;
+        padding: 8px 7px;
+    }
+}
+
+
+/* =========================================
+   22. АДАПТАЦИЯ ДЛЯ БОЛЬШИХ ЭКРАНОВ
+   ========================================= */
+
+@media (min-width: 560px) {
+    body {
+        padding: 20px 0;
+    }
+
+    .app-shell {
+        min-height: calc(100dvh - 40px);
+        border-radius: 28px;
+        overflow: hidden;
+    }
+
+    .tabbar {
+        bottom: 20px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .modal-backdrop {
+        align-items: center;
+    }
+
+    .modal {
+        border-radius: 27px;
+        max-height: 80dvh;
+    }
+}
