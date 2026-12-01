@@ -1,4 +1,10 @@
-const SERVICES=[{id:'food',name:'Питание',emoji:'🍲',price:171.65,unit:'день'},{id:'cocktail',name:'Кислородный коктейль',emoji:'🥤',price:60,unit:'раз'},{id:'salt',name:'Солевая шахта',emoji:'🧂',price:150,unit:'раз'},{id:'club',name:'Кружок',emoji:'🎨',price:180,unit:'занятие'}];
+const SERVICES=[
+    {id:'food',name:'Питание',emoji:'🍲',price:171.65,unit:'день'},
+    {id:'cocktail',name:'Кислородный коктейль',emoji:'🥤',price:60,unit:'раз'},
+    {id:'salt',name:'Солевая шахта',emoji:'🧂',price:150,unit:'раз'},
+    {id:'club',name:'Кружок',emoji:'🎨',price:180,unit:'занятие'}
+];
+
 const KEY='moySadikDataV1';
 let db=load();
 let state=getActiveChild();
@@ -6,115 +12,114 @@ let tab='home';
 let shown=new Date();
 let selectedDate=dateKey(new Date());
 
-function freshChild(id = 'child-1', name = 'Ребёнок 1') {
+function freshChild(id='child-1',name='Ребёнок 1'){
     return {
         id,
         name,
-        // У каждого ребёнка свой независимый набор тарифов.
-        tariffs: Object.fromEntries(SERVICES.map(service => [service.id, service.price])),
-        months: {}
+        tariffs:Object.fromEntries(SERVICES.map(s=>[s.id,s.price])),
+        months:{}
     };
 }
 
-function normalizeChild(child, index = 0) {
-    const defaults = freshChild(
-        child?.id || `child-${index + 1}`,
-        child?.name || `Ребёнок ${index + 1}`
+function normalizeChild(child,index=0){
+    const defaults=freshChild(
+        child?.id||`child-${index+1}`,
+        child?.name||`Ребёнок ${index+1}`
     );
 
     return {
         ...defaults,
         ...child,
-        id: child?.id || defaults.id,
-        name: child?.name || defaults.name,
-        // Добавляем отсутствующие тарифы, не перезаписывая уже заданные цены.
-        tariffs: {
+        id:child?.id||defaults.id,
+        name:child?.name||defaults.name,
+        tariffs:{
             ...defaults.tariffs,
-            ...(child?.tariffs || {})
+            ...(child?.tariffs||{})
         },
-        months: child?.months && typeof child.months === 'object'
-            ? child.months
-            : {}
+        months:child?.months&&typeof child.months==='object'
+            ?child.months
+            :{}
     };
 }
 
-function fresh() {
+function fresh(){
     return {
-        version: 3,
-        activeChildId: 'child-1',
-        children: [freshChild()]
+        version:3,
+        activeChildId:'child-1',
+        children:[freshChild()]
     };
 }
 
-function load() {
-    try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+function load(){
+    try{
+        const raw=JSON.parse(localStorage.getItem(KEY)||'null');
 
-        if (!raw) return fresh();
+        if(!raw)return fresh();
 
-        // Новая структура: несколько детей.
-        if (Array.isArray(raw.children) && raw.children.length) {
-            const children = raw.children.map(normalizeChild);
-            const activeChildId = children.some(child => child.id === raw.activeChildId)
-                ? raw.activeChildId
-                : children[0].id;
+        if(Array.isArray(raw.children)&&raw.children.length){
+            const children=raw.children.map(normalizeChild);
+
+            const activeChildId=children.some(
+                child=>child.id===raw.activeChildId
+            )?raw.activeChildId:children[0].id;
 
             return {
                 ...raw,
-                version: 3,
+                version:3,
                 activeChildId,
                 children
             };
         }
 
-        // Перенос старых данных в профиль первого ребёнка.
-        const child = freshChild('child-1', 'Ребёнок 1');
-        child.tariffs = { ...child.tariffs, ...(raw.tariffs || {}) };
-        child.months = raw.months || {};
+        const child=freshChild('child-1','Ребёнок 1');
+        child.tariffs={...child.tariffs,...(raw.tariffs||{})};
+        child.months=raw.months||{};
 
         return {
-            version: 3,
-            activeChildId: child.id,
-            children: [child]
+            version:3,
+            activeChildId:child.id,
+            children:[child]
         };
-    } catch (error) {
-        console.error('Не удалось загрузить данные «Мой садик»:', error);
+    }catch(error){
+        console.error('Не удалось загрузить данные «Мой садик»:',error);
         return fresh();
     }
 }
 
-function getActiveChild() {
-    return db.children.find(child => child.id === db.activeChildId) || db.children[0];
+function getActiveChild(){
+    return db.children.find(
+        child=>child.id===db.activeChildId
+    )||db.children[0];
 }
 
-function save() {
-    // Перед сохранением проверяем тарифы каждого профиля отдельно.
-    db.children.forEach((child, index) => {
-        Object.assign(child, normalizeChild(child, index));
+function save(){
+    db.children.forEach((child,index)=>{
+        Object.assign(child,normalizeChild(child,index));
     });
-    db.activeChildId = state.id;
-    localStorage.setItem(KEY, JSON.stringify(db));
+
+    db.activeChildId=state.id;
+    localStorage.setItem(KEY,JSON.stringify(db));
 }
 
-function getTariff(serviceId) {
-    const service = SERVICES.find(item => item.id === serviceId);
-    const value = Number(state?.tariffs?.[serviceId]);
+function getTariff(serviceId){
+    const service=SERVICES.find(item=>item.id===serviceId);
+    const value=Number(state?.tariffs?.[serviceId]);
 
-    return Number.isFinite(value) && value >= 0
-        ? value
-        : (service?.price ?? 0);
+    return Number.isFinite(value)&&value>=0
+        ?value
+        :(service?.price??0);
 }
 
-function dateKey(d) {
+function dateKey(d){
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
-function monthKey(d) {
+function monthKey(d){
     return dateKey(new Date(d.getFullYear(),d.getMonth(),1)).slice(0,7);
 }
 
-function monthData(key=monthKey(shown)) {
-    if(!state.months[key]) {
+function monthData(key=monthKey(shown)){
+    if(!state.months[key]){
         state.months[key]={
             mode:'calendar',
             days:{},
@@ -128,10 +133,11 @@ function monthData(key=monthKey(shown)) {
     m.monthlyCounts??={};
     m.manual??={food:0,cocktail:0,salt:0,club:0};
     m.days??={};
+
     return m;
 }
 
-function esc(s) {
+function esc(s){
     return String(s??'').replace(/[&<>"']/g,c=>({
         '&':'&amp;',
         '<':'&lt;',
@@ -141,38 +147,45 @@ function esc(s) {
     }[c]));
 }
 
-function money(n) {
+function money(n){
     return Number(n||0).toLocaleString('ru-RU',{
         minimumFractionDigits:2,
         maximumFractionDigits:2
     })+' ₽';
 }
 
-function fmtMonth(d) {
-    return d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+function fmtMonth(d){
+    return d.toLocaleDateString('ru-RU',{
+        month:'long',
+        year:'numeric'
+    });
 }
 
-function calc(key) {
+function calc(key){
     let m=monthData(key);
     let counts={food:0,cocktail:0,salt:0,club:0};
 
-    if(m.mode==='calendar') {
+    if(m.mode==='calendar'){
         Object.values(m.days).forEach(day=>{
             SERVICES.forEach(s=>{
-                if(day[s.id]) counts[s.id]++;
+                if(day[s.id])counts[s.id]++;
             });
         });
 
         SERVICES.forEach(s=>{
-            if(Object.prototype.hasOwnProperty.call(m.monthlyCounts,s.id)) {
-                counts[s.id]=Math.max(0,Number(m.monthlyCounts[s.id])||0);
+            if(Object.prototype.hasOwnProperty.call(m.monthlyCounts,s.id)){
+                counts[s.id]=Math.max(
+                    0,
+                    Number(m.monthlyCounts[s.id])||0
+                );
             }
         });
-    } else {
+    }else{
         counts={...counts,...m.manual};
     }
 
     let sums={};
+
     SERVICES.forEach(s=>{
         sums[s.id]=counts[s.id]*getTariff(s.id);
     });
@@ -184,47 +197,59 @@ function calc(key) {
     };
 }
 
-function go(t) {
+function go(t){
     tab=t;
+
     document.querySelectorAll('.tab').forEach(b=>{
         b.classList.toggle('active',b.dataset.tab===t);
     });
+
     render();
 }
 
-function changeMonth(n) {
+function changeMonth(n){
     shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);
+
     selectedDate=dateKey(new Date(
         shown.getFullYear(),
         shown.getMonth(),
         Math.min(
             new Date().getDate(),
-            new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate()
+            new Date(
+                shown.getFullYear(),
+                shown.getMonth()+1,
+                0
+            ).getDate()
         )
     ));
+
     render();
 }
 
-function monthHeader() {
+function monthHeader(){
     return `<div class="month-switch">
         <button class="round-btn" onclick="changeMonth(-1)">‹</button>
         <div class="month-center">
             <div class="month-label">${fmtMonth(shown)}</div>
             <button class="round-btn" onclick="document.getElementById('monthPicker').click()">⌄</button>
-            <input id="monthPicker" class="month-input" type="month" value="${monthKey(shown)}" onchange="pickMonth(this.value)">
+            <input id="monthPicker" class="month-input" type="month"
+                value="${monthKey(shown)}"
+                onchange="pickMonth(this.value)">
         </div>
         <button class="round-btn" onclick="changeMonth(1)">›</button>
     </div>`;
 }
 
-function pickMonth(v) {
+function pickMonth(v){
     if(!v)return;
+
     let [y,m]=v.split('-').map(Number);
     shown=new Date(y,m-1,1);
+
     render();
 }
 
-function render() {
+function render(){
     const root=document.getElementById('view');
     let page='';
 
@@ -236,10 +261,11 @@ function render() {
     root.innerHTML=childSwitcher()+page;
 }
 
-function childSwitcher() {
+function childSwitcher(){
     return `<div class="child-switcher">
         <span>👧 Ребёнок</span>
-        <select class="child-select" aria-label="Выбрать ребёнка" onchange="selectChild(this.value)">
+        <select class="child-select" aria-label="Выбрать ребёнка"
+            onchange="selectChild(this.value)">
             ${db.children.map(c=>`
                 <option value="${esc(c.id)}" ${c.id===state.id?'selected':''}>
                     ${esc(c.name)}
@@ -249,23 +275,26 @@ function childSwitcher() {
     </div>`;
 }
 
-function selectChild(id) {
+function selectChild(id){
     const child=db.children.find(c=>c.id===id);
     if(!child)return;
 
     state=child;
     db.activeChildId=id;
+
     save();
     render();
+
     toast('Открыт учёт: '+child.name);
 }
 
-function addChild() {
+function addChild(){
     const name=prompt('Как зовут ребёнка?');
     if(name===null)return;
 
     const clean=name.trim();
-    if(!clean) {
+
+    if(!clean){
         toast('Введи имя ребёнка');
         return;
     }
@@ -279,10 +308,11 @@ function addChild() {
 
     save();
     render();
+
     toast('Ребёнок добавлен');
 }
 
-function renameChild(id) {
+function renameChild(id){
     const child=db.children.find(c=>c.id===id);
     if(!child)return;
 
@@ -290,19 +320,22 @@ function renameChild(id) {
     if(name===null)return;
 
     const clean=name.trim();
-    if(!clean) {
+
+    if(!clean){
         toast('Имя не может быть пустым');
         return;
     }
 
     child.name=clean;
+
     save();
     render();
+
     toast('Имя изменено');
 }
 
-function deleteChild(id) {
-    if(db.children.length<=1) {
+function deleteChild(id){
+    if(db.children.length<=1){
         toast('Нельзя удалить последнего ребёнка');
         return;
     }
@@ -310,28 +343,43 @@ function deleteChild(id) {
     const child=db.children.find(c=>c.id===id);
     if(!child)return;
 
-    if(!confirm(`Удалить профиль «${child.name}» вместе со всеми его отметками и отчётами? Это действие нельзя отменить.`))return;
+    if(!confirm(
+        `Удалить профиль «${child.name}» вместе со всеми его отметками и отчётами? Это действие нельзя отменить.`
+    ))return;
 
     db.children=db.children.filter(c=>c.id!==id);
 
-    if(state.id===id)state=db.children[0];
+    if(state.id===id){
+        state=db.children[0];
+    }
 
     db.activeChildId=state.id;
+
     save();
     render();
+
     toast('Профиль удалён');
 }
-function home() {
-    let k=monthKey(shown),m=monthData(k),c=calc(k),days=c.counts.food;
+
+function home(){
+    let k=monthKey(shown);
+    let m=monthData(k);
+    let c=calc(k);
+    let days=c.counts.food;
 
     return `<div class="greeting">ТВОЙ МАЛЕНЬКИЙ ПОМОЩНИК 🌱</div>
     <div class="hero-title">Всё по полочкам,<br>а заботы — с любовью</div>
     ${monthHeader()}
+
     <section class="card total-card">
         <div class="eyebrow">РАСХОДЫ ЗА МЕСЯЦ</div>
         <div class="total-amount">${money(c.total)}</div>
-        <div class="total-foot">${m.mode==='calendar'?'Учёт по календарю':'Учёт вручную'} · ${days} ${plural(days,'день','дня','дней')} питания</div>
+        <div class="total-foot">
+            ${m.mode==='calendar'?'Учёт по календарю':'Учёт вручную'}
+            · ${days} ${plural(days,'день','дня','дней')} питания
+        </div>
     </section>
+
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-icon">🍲</div>
@@ -354,34 +402,40 @@ function home() {
             <div class="stat-label">Кружок · ${c.counts.club}</div>
         </div>
     </div>
+
     <div class="section-head"><h2>Быстрый доступ</h2></div>
     <div class="quick-grid">
         <button class="quick" onclick="go('calendar')"><span>🗓️</span>Отметить день</button>
         <button class="quick" onclick="go('reports')"><span>🧾</span>Мой отчёт</button>
         <button class="quick" onclick="go('settings')"><span>⚙️</span>Тарифы</button>
     </div>
+
     <div class="section-head"><h2>Маленькая подсказка</h2></div>
-    <div class="hint">🌸 Отмечай посещения в календаре — стоимость питания и дополнительных занятий посчитается автоматически. Данные сохраняются на этом устройстве.</div>`;
+    <div class="hint">
+        🌸 Отмечай посещения в календаре — стоимость питания и дополнительных занятий посчитается автоматически. Данные сохраняются на этом устройстве.
+    </div>`;
 }
 
-function calendar() {
-    let k=monthKey(shown),m=monthData(k);
+function calendar(){
+    let k=monthKey(shown);
+    let m=monthData(k);
     let first=new Date(shown.getFullYear(),shown.getMonth(),1);
     let offset=(first.getDay()+6)%7;
     let total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
     let cells='';
 
-    for(let i=0;i<offset;i++) {
+    for(let i=0;i<offset;i++){
         cells+=`<button class="day muted" disabled></button>`;
     }
 
-    for(let d=1;d<=total;d++) {
+    for(let d=1;d<=total;d++){
         let key=dateKey(new Date(shown.getFullYear(),shown.getMonth(),d));
         let day=m.days[key]||{};
         let count=SERVICES.filter(s=>day[s.id]).length;
         let isToday=key===dateKey(new Date());
 
-        cells+=`<button class="day ${count?'has-data':''} ${isToday?'today':''} ${key===selectedDate?'selected':''}" onclick="selectDay('${key}')">
+        cells+=`<button class="day ${count?'has-data':''} ${isToday?'today':''} ${key===selectedDate?'selected':''}"
+            onclick="selectDay('${key}')">
             ${d}
             ${count?`<span class="dots">${'<i></i>'.repeat(count)}</span>`:''}
         </button>`;
@@ -390,39 +444,136 @@ function calendar() {
     return `<div class="greeting">ТВОЙ КАЛЕНДАРЬ 🌷</div>
     <div class="hero-title">Посещения и занятия</div>
     ${monthHeader()}
+
     <div class="card calendar-card">
         <div class="weekdays">
-            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            ${['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'].map(x=>`<div>${x}</div>`).join('')}
         </div>
-        <div class="calendar-grid">${cells}</div>
+        <div class="days">${cells}</div>
+        <div class="legend">
+            <span>🟢 есть отметки</span>
+            <span>🌸 выбранный день</span>
+        </div>
     </div>
+
     <div class="section-head">
-        <h2>${new Date(selectedDate+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</h2>
-        <button class="text-btn" onclick="clearDay()">Очистить день</button>
+        <h2>${new Date(selectedDate+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</h2>
+        <button class="text-btn" onclick="clearDay()">Сбросить день</button>
     </div>
+
+    ${m.mode==='calendar'?dayEditor(m)+monthlyEditor(m):manualEditor(m)}
+
+    <div class="section-head"><h2>Способ учёта</h2></div>
     <div class="card">
-        <div class="muted" style="margin-bottom:12px">Отметь услуги, которые были в этот день.</div>
-        ${SERVICES.map(s=>`
-            <label class="service-check">
-                <span>${s.emoji} ${s.name}</span>
-                <input type="checkbox" ${m.days[selectedDate]?.[s.id]?'checked':''} onchange="toggleService('${s.id}',this.checked)">
-            </label>
-        `).join('')}
-    </div>
-    ${monthlyInput(m)}
-    `;
+        <div class="muted">
+            ${m.mode==='calendar'
+                ?'Сейчас используется календарь посещений.'
+                :'Сейчас используется ручной ввод количества.'}
+        </div>
+        <button class="secondary" style="margin-top:10px" onclick="switchMode()">
+            Переключить на ${m.mode==='calendar'?'ручной ввод':'календарь'}
+        </button>
+    </div>`;
 }
 
-function monthlyInput(m) {
-    return `<div class="section-head"><h2>Количество за месяц</h2></div>
+function manualEditor(m){
+    return `<div class="card">
+        <div class="service-list">
+            ${SERVICES.map(s=>`
+                <label>
+                    <span class="field-label">
+                        ${s.emoji} ${s.name} · ${money(getTariff(s.id))} за ${s.unit}
+                    </span>
+                    <input class="field" type="number" min="0" step="1"
+                        value="${Number(m.manual[s.id]||0)}"
+                        onchange="setManual('${s.id}',this.value)"
+                        placeholder="Количество">
+                </label>
+            `).join('')}
+        </div>
+        <div class="muted" style="margin-top:12px">
+            Введи количество за весь месяц. Изменения сохраняются автоматически.
+        </div>
+    </div>`;
+}
+
+/* ВАЖНО: прежний вертикальный список услуг с ценами и галочками. */
+function dayEditor(m){
+    let day=m.days[selectedDate]||{};
+
+    return `
+    <div class="card day-services-card">
+
+        <div class="day-services-heading">
+            <div class="day-services-title">
+                Отметь услуги за этот день
+            </div>
+            <div class="day-services-subtitle">
+                Выбери всё, что посещал ребёнок
+            </div>
+        </div>
+
+        <div class="day-services-list">
+
+            ${SERVICES.map(s=>{
+                const checked=!!day[s.id];
+
+                return `
+                <label class="day-service ${checked?'checked':''}">
+
+                    <input
+                        class="day-service-checkbox"
+                        type="checkbox"
+                        ${checked?'checked':''}
+                        onchange="toggleService('${s.id}',this.checked)"
+                    >
+
+                    <span class="day-service-icon">
+                        ${s.emoji}
+                    </span>
+
+                    <span class="day-service-info">
+                        <span class="day-service-name">
+                            ${s.name}
+                        </span>
+
+                        <span class="day-service-price">
+                            ${money(getTariff(s.id))}
+                            <span>за ${s.unit}</span>
+                        </span>
+                    </span>
+
+                    <span class="day-service-check">
+                        ${checked?'✓':''}
+                    </span>
+
+                </label>
+                `;
+            }).join('')}
+
+        </div>
+
+        <div class="day-services-footer">
+            Отметки сохраняются автоматически 🌸
+        </div>
+
+    </div>`;
+}
+
+function monthlyEditor(m){
+    return `<div class="section-head">
+        <h2>Или указать количество за месяц</h2>
+    </div>
     <div class="card">
-        <div class="muted" style="margin-bottom:12px">
-            Например, если ребёнок выпил 15 коктейлей. Заполни только те услуги, которые удобнее учитывать общей суммой. Это число заменит дневные отметки только для выбранной услуги — двойного начисления не будет. Оставь поле пустым, чтобы считать по календарю.
+        <div class="muted" style="margin-bottom:10px">
+            Например: за январь было 15 коктейлей. Заполни только те услуги, которые удобнее учитывать общей суммой. Это число заменит дневные отметки только для выбранной услуги — двойного начисления не будет. Оставь поле пустым, чтобы считать по календарю.
         </div>
         <div class="service-list">
             ${SERVICES.map(s=>`
                 <label>
-                    <span class="field-label">${s.emoji} ${s.name} · ${money(getTariff(s.id))} за ${s.unit}</span>
+                    <span class="field-label">
+                        ${s.emoji} ${s.name} · ${money(getTariff(s.id))} за ${s.unit}
+                    </span>
                     <input class="field" type="number" min="0" step="1"
                         value="${Object.prototype.hasOwnProperty.call(m.monthlyCounts,s.id)?Number(m.monthlyCounts[s.id]):''}"
                         onchange="setMonthlyCount('${s.id}',this.value)"
@@ -436,45 +587,63 @@ function monthlyInput(m) {
     </div>`;
 }
 
-function reports() {
-    let k=monthKey(shown),m=monthData(k),c=calc(k);
+function reports(){
+    let k=monthKey(shown);
+    let m=monthData(k);
+    let c=calc(k);
 
     return `<div class="greeting">ЦИФРЫ БЕЗ СЛОЖНОСТЕЙ 💗</div>
     <div class="hero-title">Отчёт за месяц</div>
     ${monthHeader()}
+
     <div class="card">
         <div class="eyebrow">ИТОГО ЗА ${fmtMonth(shown).toLocaleUpperCase('ru-RU')}</div>
         <div class="total-amount">${money(c.total)}</div>
+
         ${SERVICES.map(s=>`
             <div class="report-row">
                 <div class="report-left">
                     <span>${s.emoji}</span>
-                    <div>${s.name}
-                        <div class="muted">${c.counts[s.id]} × ${money(getTariff(s.id))}</div>
+                    <div>
+                        ${s.name}
+                        <div class="muted">
+                            ${c.counts[s.id]} × ${money(getTariff(s.id))}
+                        </div>
                     </div>
                 </div>
                 <div class="report-right">${money(c.sums[s.id])}</div>
             </div>
         `).join('')}
-        <div class="grand"><span>Итого</span><span>${money(c.total)}</span></div>
+
+        <div class="grand">
+            <span>Итого</span>
+            <span>${money(c.total)}</span>
+        </div>
     </div>
+
     <div class="section-head"><h2>Заметки месяца</h2></div>
     <div class="card">
-        <textarea id="notes" class="field" rows="4" placeholder="Например: болели с 10 по 14 число…" oninput="saveNotes(this.value)">${esc(m.notes)}</textarea>
-        <div class="muted" style="margin-top:7px">Заметки сохраняются отдельно для каждого месяца.</div>
+        <textarea id="notes" class="field" rows="4"
+            placeholder="Например: болели с 10 по 14 число…"
+            oninput="saveNotes(this.value)">${esc(m.notes)}</textarea>
+        <div class="muted" style="margin-top:7px">
+            Заметки сохраняются отдельно для каждого месяца.
+        </div>
     </div>
+
     <div class="button-row">
         <button class="secondary" onclick="copyReport()">📋 Скопировать</button>
         <button class="primary" onclick="window.print()">🖨️ PDF / печать</button>
     </div>
+
     <div class="section-head"><h2>История расходов</h2></div>
     <div class="month-list">${historyList()}</div>`;
 }
 
-function historyList() {
+function historyList(){
     let keys=Object.keys(state.months).sort().reverse();
 
-    if(!keys.length) {
+    if(!keys.length){
         return '<div class="empty">Здесь появятся сохранённые месяцы</div>';
     }
 
@@ -489,7 +658,7 @@ function historyList() {
     }).join('');
 }
 
-function settings() {
+function settings(){
     return `<div class="greeting">ВСЁ ПОД ТВОИМ КОНТРОЛЕМ ⚙️</div>
     <div class="hero-title">Настройки</div>
 
@@ -516,7 +685,9 @@ function settings() {
             </div>
         `).join('')}
 
-        <button class="primary" style="margin-top:12px" onclick="addChild()">＋ Добавить ребёнка</button>
+        <button class="primary" style="margin-top:12px" onclick="addChild()">
+            ＋ Добавить ребёнка
+        </button>
     </div>
 
     <div class="section-head"><h2>Стоимость услуг</h2></div>
@@ -532,6 +703,7 @@ function settings() {
                     onchange="setTariff('${s.id}',this.value)">
             </div>
         `).join('')}
+
         <div class="muted" style="margin-top:10px">
             Эти тарифы действуют только для выбранного ребёнка и применяются к его расчётам за все месяцы. У других детей цены не изменятся.
         </div>
@@ -554,7 +726,8 @@ function settings() {
         <button class="primary" onclick="exportData()">⬇️ Экспортировать данные</button>
         <label class="secondary" style="display:block;text-align:center;margin-top:10px;cursor:pointer">
             ⬆️ Импортировать данные
-            <input type="file" accept="application/json,.json" hidden onchange="importData(this.files[0])">
+            <input type="file" accept="application/json,.json" hidden
+                onchange="importData(this.files[0])">
         </label>
         <div class="muted" style="margin-top:10px">
             Файл JSON содержит месяцы, отметки, ручной ввод, тарифы и заметки. Храни копию отдельно от телефона.
@@ -566,28 +739,35 @@ function settings() {
         🌼 «Мой садик» работает локально. Данные не отправляются на сервер. Установи приложение на главный экран и регулярно создавай резервные копии.
     </div>
 
-    <button class="text-btn" style="margin-top:18px;color:#c47d73" onclick="resetAll()">
+    <button class="text-btn" style="margin-top:18px;color:#c47d73"
+        onclick="resetAll()">
         Удалить все данные приложения
     </button>`;
 }
-function plural(n,a,b,c) {
-    let x=Math.abs(n)%100,y=x%10;
+
+function plural(n,a,b,c){
+    let x=Math.abs(n)%100;
+    let y=x%10;
+
     return x>10&&x<20?c:y>1&&y<5?b:y===1?a:c;
 }
 
-function selectDay(k) {
+function selectDay(k){
     selectedDate=k;
     render();
 }
 
-function toggleService(id,on) {
+function toggleService(id,on){
     let m=monthData();
     m.days[selectedDate]??={};
 
-    if(on)m.days[selectedDate][id]=true;
-    else delete m.days[selectedDate][id];
+    if(on){
+        m.days[selectedDate][id]=true;
+    }else{
+        delete m.days[selectedDate][id];
+    }
 
-    if(!Object.keys(m.days[selectedDate]).length) {
+    if(!Object.keys(m.days[selectedDate]).length){
         delete m.days[selectedDate];
     }
 
@@ -595,14 +775,14 @@ function toggleService(id,on) {
     render();
 }
 
-function clearDay() {
+function clearDay(){
     let m=monthData();
 
-    if(!m.days[selectedDate]) {
+    if(!m.days[selectedDate]){
         return toast('В этот день нет отметок');
     }
 
-    if(confirm('Удалить все отметки за этот день?')) {
+    if(confirm('Удалить все отметки за этот день?')){
         delete m.days[selectedDate];
         save();
         render();
@@ -610,69 +790,79 @@ function clearDay() {
     }
 }
 
-function switchMode() {
+function switchMode(){
     let m=monthData();
 
-    if(!confirm('Переключить способ учёта за этот месяц? Данные текущего способа останутся сохранёнными, но в расчёт попадёт только выбранный способ.'))return;
+    if(!confirm(
+        'Переключить способ учёта за этот месяц? Данные текущего способа останутся сохранёнными, но в расчёт попадёт только выбранный способ.'
+    ))return;
 
     m.mode=m.mode==='calendar'?'manual':'calendar';
+
     save();
     render();
 }
 
-function setMode(mode) {
+function setMode(mode){
     let m=monthData();
 
-    if(m.mode!==mode&&!confirm('Изменить способ учёта для этого месяца? Данные другого способа сохранятся, но не будут включены в расчёт.'))return;
+    if(m.mode!==mode&&!confirm(
+        'Изменить способ учёта для этого месяца? Данные другого способа сохранятся, но не будут включены в расчёт.'
+    ))return;
 
     m.mode=mode;
+
     save();
     render();
+
     toast('Способ учёта изменён');
 }
 
-function setTariff(id,value) {
+function setTariff(id,value){
     const service=SERVICES.find(item=>item.id===id);
     const price=Number(value);
 
-    if(!service||value.trim?.()===''||!Number.isFinite(price)||price<0) {
+    if(!service||value.trim?.()===''||!Number.isFinite(price)||price<0){
         toast('Укажи корректную стоимость');
         render();
         return;
     }
 
-    // Изменяется только тариф активного ребёнка.
     state.tariffs={
         ...state.tariffs,
         [id]:price
     };
 
     save();
+
     toast(`Тариф «${service.name}» для ${state.name} сохранён`);
+
     render();
 }
 
-function saveNotes(v) {
+function saveNotes(v){
     monthData().notes=v;
     save();
 }
 
-function setManual(id,v) {
+function setManual(id,v){
     let n=Math.max(0,Math.floor(Number(v)||0));
+
     monthData().manual[id]=n;
+
     save();
     toast('Количество сохранено');
 }
 
-function setMonthlyCount(id,v) {
+function setMonthlyCount(id,v){
     let m=monthData();
 
-    if(v.trim()==='') {
+    if(v.trim()===''){
         delete m.monthlyCounts[id];
-    } else {
+    }else{
         let n=Number(v);
 
-        if(!Number.isFinite(n)||n<0) {
+        if(!Number.isFinite(n)||n<0){
             toast('Укажи корректное количество');
             render();
             return;
@@ -683,16 +873,18 @@ function setMonthlyCount(id,v) {
 
     save();
     render();
+
     toast('Месячное количество сохранено');
 }
 
-function openHistory(k) {
+function openHistory(k){
     let [y,m]=k.split('-').map(Number);
     shown=new Date(y,m-1,1);
+
     go('reports');
 }
 
-function copyReport() {
+function copyReport(){
     let k=monthKey(shown);
     let c=calc(k);
 
@@ -708,26 +900,28 @@ function copyReport() {
 
     let text=lines.join('\n');
 
-    if(navigator.clipboard?.writeText) {
+    if(navigator.clipboard?.writeText){
         navigator.clipboard.writeText(text)
             .then(()=>toast('Отчёт скопирован'))
             .catch(()=>fallbackCopy(text));
-    } else {
+    }else{
         fallbackCopy(text);
     }
 }
 
-function fallbackCopy(t) {
+function fallbackCopy(t){
     let x=document.createElement('textarea');
     x.value=t;
+
     document.body.append(x);
     x.select();
     document.execCommand('copy');
     x.remove();
+
     toast('Отчёт скопирован');
 }
 
-function exportData() {
+function exportData(){
     let blob=new Blob(
         [JSON.stringify(db,null,2)],
         {type:'application/json'}
@@ -741,29 +935,34 @@ function exportData() {
     a.click();
 
     URL.revokeObjectURL(url);
+
     toast('Резервная копия подготовлена');
 }
 
-function importData(file) {
+function importData(file){
     if(!file)return;
 
     let r=new FileReader();
 
     r.onload=()=>{
-        try {
+        try{
             let d=JSON.parse(r.result);
 
-            if(!d||typeof d!=='object'||(!Array.isArray(d.children)&&(!d.months||!d.tariffs))) {
+            if(!d||typeof d!=='object'||(
+                !Array.isArray(d.children)&&(!d.months||!d.tariffs)
+            )){
                 throw Error();
             }
 
-            if(!confirm('Импорт заменит текущие данные приложения. Продолжить?'))return;
+            if(!confirm('Импорт заменит текущие данные приложения. Продолжить?')){
+                return;
+            }
 
-            if(Array.isArray(d.children)&&d.children.length) {
+            if(Array.isArray(d.children)&&d.children.length){
                 db={...fresh(),...d};
                 db.children=db.children.map(normalizeChild);
                 state=getActiveChild();
-            } else {
+            }else{
                 const child=freshChild('child-1','Ребёнок 1');
 
                 child.tariffs={
@@ -784,9 +983,9 @@ function importData(file) {
 
             save();
             render();
-            toast('Данные восстановлены');
 
-        } catch {
+            toast('Данные восстановлены');
+        }catch{
             toast('Не удалось прочитать файл резервной копии');
         }
     };
@@ -794,20 +993,25 @@ function importData(file) {
     r.readAsText(file);
 }
 
-function resetAll() {
-    if(!confirm('Удалить все месяцы, тарифы и заметки? Это действие нельзя отменить.'))return;
+function resetAll(){
+    if(!confirm(
+        'Удалить все месяцы, тарифы и заметки? Это действие нельзя отменить.'
+    ))return;
 
-    if(!confirm('Подтверди удаление всех данных. Рекомендуем сначала экспортировать резервную копию.'))return;
+    if(!confirm(
+        'Подтверди удаление всех данных. Рекомендуем сначала экспортировать резервную копию.'
+    ))return;
 
     db=fresh();
     state=getActiveChild();
 
     save();
     render();
+
     toast('Данные удалены');
 }
 
-function toast(t) {
+function toast(t){
     let el=document.getElementById('toast');
 
     el.textContent=t;
@@ -832,7 +1036,7 @@ document.getElementById('quickSettings').addEventListener(
 
 render();
 
-if('serviceWorker'in navigator&&location.protocol!=='file:') {
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
         navigator.serviceWorker.register('./sw.js').catch(()=>{});
     });
