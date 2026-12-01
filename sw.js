@@ -1,4 +1,4 @@
-const CACHE = 'moy-sadik-v4';
+const CACHE = 'moy-sadik-v5';
 
 const FILES = [
     './',
