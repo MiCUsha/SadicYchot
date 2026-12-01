@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8f2"><meta name="description" content="Личный помощник для учёта расходов детского сада"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><title>Мой садик</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">🌼</div><div><div class="brand-name">Мой садик</div><div class="brand-sub">маленькие заботы — под контролем</div></div></div><button class="icon-btn" id="quickSettings" aria-label="Настройки">⚙️</button></header>
+<main id="view" class="view"></main>
+<nav class="tabbar" aria-label="Основная навигация"><button class="tab active" data-tab="home"><span>🏡</span><small>Главная</small></button><button class="tab" data-tab="calendar"><span>🗓️</span><small>Календарь</small></button><button class="tab" data-tab="reports"><span>📊</span><small>Отчёты</small></button><button class="tab" data-tab="settings"><span>🌷</span><small>Настройки</small></button></nav>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
